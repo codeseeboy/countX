@@ -1,0 +1,34 @@
+# Python cache and environment
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.venv/
+venv/
+
+# Tooling / local editor files
+.vscode/
+.idea/
+
+# OS junk
+.DS_Store
+Thumbs.db
+
+# Logs and local temp files
+*.log
+pip_log.txt
+
+# Gradio local runtime artifacts
+.gradio/
+
+# Training / inference artifacts
+runs/
+
+# Local datasets and model weights (large binaries)
+data/retail_v1/
+models/
+*.pt
+*.pth
+
+# Optional local assets
+*.xlsx

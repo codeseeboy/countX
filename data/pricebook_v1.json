@@ -1,0 +1,86 @@
+{
+  "pepsi_20oz": {
+    "upc": "12000001291",
+    "description": "PEPSI 20oz",
+    "department": "BEVERAGES",
+    "price_group": "SAMPLE",
+    "price": 2.49
+  },
+  "pepsi_diet_20oz": {
+    "upc": "12000171741",
+    "description": "PEPSI DIET 20OZ",
+    "department": "BEVERAGES",
+    "price_group": "SAMPLE",
+    "price": 2.49
+  },
+  "pepsi_wild_cherry_20oz": {
+    "upc": "12000240560",
+    "description": "PEPSI WILD CHERRY 20OZ",
+    "department": "BEVERAGES",
+    "price_group": "SAMPLE",
+    "price": 2.49
+  },
+  "pepsi_zero_sugar_20oz": {
+    "upc": "12000018800",
+    "description": "PEPSI ZERO SUGAR 20oz",
+    "department": "BEVERAGES",
+    "price_group": "SAMPLE",
+    "price": 2.49
+  },
+  "redbull_coconut_berry_12oz": {
+    "upc": "611269321210",
+    "description": "RED BULL COCONUT BERRY ENERGY DRINK 12OZ",
+    "department": "BEVERAGES",
+    "price_group": "SAMPLE",
+    "price": 3.49
+  },
+  "redbull_iced_vanilla_berry_12oz": {
+    "upc": "611269001846",
+    "description": "RED BULL ICED VANILLA BERRY 12oz",
+    "department": "BEVERAGES",
+    "price_group": "SAMPLE",
+    "price": 3.49
+  },
+  "redbull_juneberry_12oz": {
+    "upc": "611269001648",
+    "description": "RED BULL JUNEBERRY ENERGY DRINK 12OZ",
+    "department": "BEVERAGES",
+    "price_group": "SAMPLE",
+    "price": 3.49
+  },
+  "redbull_pink_wildberry": {
+    "upc": "611269003123",
+    "description": "RED BULL PINK EDITION WILD BERRY",
+    "department": "BEVERAGES",
+    "price_group": "SAMPLE",
+    "price": 3.49
+  },
+  "redbull_strawberry_apricot_12oz": {
+    "upc": "611269001303",
+    "description": "RED BULL STRAWBERRY APRICOT ENERGY DRINK 12OZ",
+    "department": "BEVERAGES",
+    "price_group": "SAMPLE",
+    "price": 3.49
+  },
+  "redbull_tropical_12oz": {
+    "upc": "611269113570",
+    "description": "RED BULL TROPICAL ENERGY DRINK 12OZ",
+    "department": "BEVERAGES",
+    "price_group": "SAMPLE",
+    "price": 3.49
+  },
+  "redbull_watermelon_12oz": {
+    "upc": "611269332827",
+    "description": "RED BULL WATERMELON ENERGY DRINK 12OZ",
+    "department": "BEVERAGES",
+    "price_group": "SAMPLE",
+    "price": 3.49
+  },
+  "redbull_white_peach_12oz": {
+    "upc": "677869002706",
+    "description": "REDBULL WHITE PEACH 12oz",
+    "department": "BEVERAGES",
+    "price_group": "SAMPLE",
+    "price": 3.49
+  }
+}
