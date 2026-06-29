@@ -1,6 +1,14 @@
-# CountX — Retail Shelf Product Counter
+# 🔍 CountX — Retail Shelf Intelligence
 
-AI-powered retail shelf product detection and counting system using YOLOv8.
+> YOLOv8 pipeline that detects products on a retail shelf, counts inventory, and reads prices from images, video, and a live camera feed. Built for a US retail client (CStoreExpert).
+
+![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)
+![YOLOv8](https://img.shields.io/badge/YOLOv8-111F68?style=flat-square&logo=ultralytics&logoColor=white)
+![OpenCV](https://img.shields.io/badge/OpenCV-5C3EE8?style=flat-square&logo=opencv&logoColor=white)
+![Gradio](https://img.shields.io/badge/Gradio-F97316?style=flat-square&logo=gradio&logoColor=white)
+![EasyOCR](https://img.shields.io/badge/OCR-EasyOCR-009688?style=flat-square)
+
+A Gradio app with three modes — **image**, **video**, and **real-time webcam** — backed by a pricebook for inventory tables and optional OCR of product labels.
 
 ## Project Structure
 
@@ -61,3 +69,7 @@ python scripts/infer.py path/to/shelf_image.jpg --save-img
 
 - **Architecture**: YOLOv8n (nano — optimized for RTX 3050)
 - **Training**: 60 epochs, 640px, batch=8, seed=42
+
+---
+
+Built by **Shashikant Rajput** — [LinkedIn](https://www.linkedin.com/in/shashikant-rajput) · [Portfolio](https://ezzshashi.netlify.app)
