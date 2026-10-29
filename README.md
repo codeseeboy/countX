@@ -1,75 +1,52 @@
-# 🔍 CountX — Retail Shelf Intelligence
+# CountX
 
-> YOLOv8 pipeline that detects products on a retail shelf, counts inventory, and reads prices from images, video, and a live camera feed. Built for a US retail client (CStoreExpert).
+Counts drinks on a store shelf from a photo, a video or a live camera, and turns the count into an inventory table with prices.
 
-![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)
-![YOLOv8](https://img.shields.io/badge/YOLOv8-111F68?style=flat-square&logo=ultralytics&logoColor=white)
-![OpenCV](https://img.shields.io/badge/OpenCV-5C3EE8?style=flat-square&logo=opencv&logoColor=white)
-![Gradio](https://img.shields.io/badge/Gradio-F97316?style=flat-square&logo=gradio&logoColor=white)
-![EasyOCR](https://img.shields.io/badge/OCR-EasyOCR-009688?style=flat-square)
-
-A Gradio app with three modes — **image**, **video**, and **real-time webcam** — backed by a pricebook for inventory tables and optional OCR of product labels.
-
-## Project Structure
-
-```
-COUNTX_PROJECT/
-├── data/retail_v1/          # Training dataset (train + val split)
-├── models/retail_v1/        # Saved model weights (best.pt)
-├── runs/                    # YOLO training & inference outputs
-├── scripts/                 # Training, validation, and inference code
-├── experiments/             # Experiment logs and results
-├── requirements.txt
-└── README.md
-```
-
-## Setup
-
-```bash
-# Create virtual environment
-python -m venv venv
-venv\Scripts\activate          # Windows
-
-# Install dependencies
-pip install -r requirements.txt
-```
-
-## Usage
-
-All commands assume you are in the `COUNTX_PROJECT/` directory.
-
-### 1. Smoke Test (verify setup)
-```bash
-python scripts/train.py --smoke-test
-```
-
-### 2. Train Baseline Model
-```bash
-python scripts/train.py
-```
-
-### 3. Evaluate Model
-```bash
-python scripts/validate.py
-```
-
-### 4. Run Inference on Shelf Image
-```bash
-python scripts/infer.py path/to/shelf_image.jpg --save-img
-```
-
-## Dataset
-
-- **12 classes**: 4 Pepsi variants + 8 Red Bull variants
-- **178 images** (145 train / 33 val)
-- **714 bounding boxes**
-- Annotated via Roboflow, exported in YOLOv8 format
-
-## Model
-
-- **Architecture**: YOLOv8n (nano — optimized for RTX 3050)
-- **Training**: 60 epochs, 640px, batch=8, seed=42
+Built as the first prototype for a US convenience-store client (CStoreExpert), 2026.
 
 ---
 
-Built by **Shashikant Rajput** — [LinkedIn](https://www.linkedin.com/in/shashikant-rajput) · [Portfolio](https://ezzshashi.netlify.app)
+## What it does
+
+1. A YOLOv8n model detects each bottle and can on the shelf (12 Pepsi and Red Bull SKUs).
+2. Detections are counted per SKU.
+3. Each SKU is looked up in a price book (`data/pricebook_v1.json`: UPC, description, price), giving quantity × price per line and a shelf total. The prices in this repo are sample values; the client's price book is not included.
+4. Optionally, EasyOCR reads the label text inside each detected box (image mode).
+
+A Gradio app wraps all of this in three tabs: image, video and real-time webcam.
+
+## Results (and why they are not the whole story)
+
+Trained for 60 epochs at 640 px on an RTX 3050. Dataset: 178 images (145 train, 33 validation), 714 boxes, labelled in Roboflow.
+
+| mAP50 | mAP50-95 | Precision | Recall |
+| --- | --- | --- | --- |
+| 0.995 | 0.819 | 0.984 | 0.967 |
+
+These numbers come from 33 clean, consistent validation images. They show the pipeline works; they do **not** show how the model does on a real, cluttered shelf, which was the next thing to test. Recall is lowest for `pepsi_zero_sugar_20oz` (0.80) and `redbull_juneberry_12oz` (0.87), and `pepsi_20oz` is over-represented in the data (about 4× the average class). Full log: [`experiments/retail_v1_baseline.md`](experiments/retail_v1_baseline.md).
+
+## Run it
+
+```bash
+python -m venv venv
+venv\Scripts\activate            # Windows  (macOS / Linux: source venv/bin/activate)
+pip install -r requirements.txt
+
+python scripts/train.py --smoke-test    # check the setup
+python scripts/train.py                 # train the baseline
+python scripts/validate.py              # evaluate
+python scripts/infer.py shelf.jpg --save-img
+python app.py                           # Gradio app
+```
+
+The dataset and trained weights are not in the repository.
+
+| File | Purpose |
+| --- | --- |
+| `app.py` | Gradio app: image, video and webcam modes |
+| `scripts/train.py`, `validate.py`, `infer.py` | Training, evaluation and command-line inference |
+| `scripts/count_logic.py` | Per-class counting and summary tables |
+| `scripts/pricebook.py` | Price-book loading and inventory table |
+| `scripts/ocr_engine.py` | Optional EasyOCR pass |
+
+Stack: Python, Ultralytics YOLOv8, OpenCV, EasyOCR, Gradio.
